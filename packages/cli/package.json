@@ -1,6 +1,6 @@
 {
   "name": "@caspian-dev/cli",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Caspian CLI validator (binary `caspian`) — vendor-neutral conformance checker for the Composable Agent Skill Protocol.",
   "license": "Apache-2.0",
   "author": "Cyril Houillon",

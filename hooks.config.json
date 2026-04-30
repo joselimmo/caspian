@@ -1,0 +1,5 @@
+{
+  "hooks": {
+    "pre-commit": "pnpm --filter @caspian-dev/core gen:codes && git add packages/core/src/diagnostics/codes.generated.ts"
+  }
+}

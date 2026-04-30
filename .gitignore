@@ -1,0 +1,14 @@
+node_modules/
+packages/*/dist/
+site/dist/
+*.tsbuildinfo
+.vitest-cache/
+coverage/
+*.tgz
+conformance/REPORT.md
+.DS_Store
+Thumbs.db
+.env*
+*.log
+.vscode/
+.idea/

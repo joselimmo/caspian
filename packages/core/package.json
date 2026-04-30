@@ -1,0 +1,66 @@
+{
+  "name": "@caspian-dev/core",
+  "version": "0.0.1",
+  "description": "Vendor-neutral validator runtime for the Caspian Composable Agent Skill Protocol — pure validation logic, consumed by @caspian-dev/cli.",
+  "license": "Apache-2.0",
+  "author": "Cyril Houillon",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./diagnostics": "./dist/diagnostics/index.js"
+  },
+  "homepage": "https://caspian.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joselimmo/caspian.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/joselimmo/caspian/issues"
+  },
+  "keywords": [
+    "caspian",
+    "agent-skills",
+    "agentskills",
+    "validator",
+    "frontmatter",
+    "claude-code",
+    "json-schema",
+    "yaml"
+  ],
+  "files": [
+    "dist/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "gen:codes": "tsx scripts/gen-diagnostic-codes.ts",
+    "verify-codes-hash": "tsx scripts/verify-codes-hash.ts",
+    "ajv-validate-registry": "tsx scripts/ajv-validate-registry.ts",
+    "build": "pnpm gen:codes && tsc -p tsconfig.json && tsx scripts/copy-schemas.ts",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "pnpm gen:codes && vitest run",
+    "test:watch": "vitest",
+    "copy-schemas": "tsx scripts/copy-schemas.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

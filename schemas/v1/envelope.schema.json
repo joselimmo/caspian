@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caspian.dev/schemas/v1/envelope.schema.json",
+  "title": "CaspianEnvelope",
+  "description": "The Caspian Core v1.0 frontmatter envelope contract. Defines the four canonical fields that turn any Markdown artifact into a typed, composable unit. Allows additional properties so agentskills.io canonical, Claude Code overlay, x-* extension, and vendor-namespaced fields coexist without rejection.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["type"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "The minor schema generation the producer writes against, in MAJOR.MINOR form. Optional in v1.0; absence equates to \"0.1\". Producers writing against v0.2 or later versions declare this explicitly so consumers can detect the producer's target minor.",
+      "examples": ["0.1"]
+    },
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^:]+:.+$",
+      "description": "The artifact's typed identity in <namespace>:<name> form. The substring before the first colon is the namespace; the remainder is the name. Multi-colon values such as core:story:v2 are valid. Values missing the colon, or with empty namespace or empty name, are rejected.",
+      "examples": ["core:story", "core:plan", "bmad:epic"]
+    },
+    "requires": {
+      "type": "array",
+      "description": "An array of typed preconditions this active component (skill, command, or agent) consumes before producing its output. Documents typically omit this field by convention.",
+      "items": { "$ref": "#/$defs/RequiresEntry" },
+      "examples": [
+        [{ "type": "core:story" }],
+        [{ "type": "core:story", "count": 2 }]
+      ]
+    },
+    "produces": {
+      "$ref": "#/$defs/Produces",
+      "description": "The typed postcondition this active component emits on a successful run."
+    }
+  },
+  "$defs": {
+    "RequiresEntry": {
+      "title": "RequiresEntry",
+      "description": "A single typed precondition entry within the requires array.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^:]+:.+$",
+          "description": "The required artifact's type, in <namespace>:<name> form."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional refinement of matching when multiple artifacts of the same type are eligible."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Optional minimum number of matching artifacts the consumer expects. Absence means at least one."
+        }
+      },
+      "examples": [
+        { "type": "core:story" },
+        { "type": "core:story", "tags": ["ready-for-dev"], "count": 1 }
+      ]
+    },
+    "Produces": {
+      "title": "Produces",
+      "description": "The typed postcondition this active component emits on a successful run. A successful run produces exactly one artifact of the declared type.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^:]+:.+$",
+          "description": "The type of the artifact this active component emits, in <namespace>:<name> form."
+        }
+      },
+      "examples": [{ "type": "core:plan" }]
+    }
+  },
+  "examples": [
+    { "type": "core:story" },
+    {
+      "schema_version": "0.1",
+      "type": "core:plan",
+      "requires": [{ "type": "core:story" }],
+      "produces": { "type": "core:plan" }
+    }
+  ]
+}

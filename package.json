@@ -1,0 +1,33 @@
+{
+  "name": "caspian-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Caspian — Composable Agent Skill Protocol. Spec, vendor-neutral CLI validator, and reference Claude Code plugin.",
+  "license": "Apache-2.0",
+  "author": "Cyril Houillon",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@10.26.1",
+  "scripts": {
+    "lint": "biome check .",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "release": "changeset publish",
+    "gen:codes": "pnpm --filter @caspian-dev/core gen:codes",
+    "verify-codes-hash": "pnpm --filter @caspian-dev/core verify-codes-hash",
+    "ajv-validate-registry": "pnpm --filter @caspian-dev/core ajv-validate-registry",
+    "verify-pack": "pnpm --filter @caspian-dev/cli verify-pack",
+    "depcruise": "dependency-cruiser --config packages/cli/.dependency-cruiser.cjs --no-progress packages/core/src packages/cli/src",
+    "audit-vendor-neutrality": "node scripts/audit-lockfile-vendor-neutrality.mjs",
+    "vendor-neutrality:docker": "node scripts/vendor-neutrality-docker.mjs",
+    "conformance": "node conformance/runner.mjs ./packages/cli/dist/cli.js",
+    "prepare": "node scripts/install-pre-commit.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.13",
+    "@changesets/cli": "^2.31.0",
+    "dependency-cruiser": "^16.0.0"
+  }
+}

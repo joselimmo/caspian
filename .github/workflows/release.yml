@@ -17,9 +17,6 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: ./caspian
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -36,7 +33,7 @@ jobs:
         with:
           node-version: 22.13.0
           cache: pnpm
-          cache-dependency-path: caspian/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
@@ -78,7 +75,6 @@ jobs:
         id: changesets
         uses: changesets/action@v1
         with:
-          cwd: ./caspian
           version: pnpm changeset version
           publish: pnpm release
           commit: 'chore: version packages'

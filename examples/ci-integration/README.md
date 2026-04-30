@@ -58,7 +58,7 @@ The `caspian validate` command exits with these codes:
 | `2` | Usage error (unknown flag, missing input, glob matched nothing) |
 | `3` | Internal validator error |
 
-GitHub Actions fails any step with a non-zero exit, so the snippet above gates your PR on errors but tolerates warnings. This matches PRD Journey 6 (*"Maya's PR fails fast on a real schema violation"*).
+GitHub Actions fails any step with a non-zero exit, so the snippet above gates your PR on errors but tolerates warnings.
 
 ## Strict-warnings gate (optional)
 

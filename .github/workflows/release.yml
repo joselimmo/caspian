@@ -48,20 +48,20 @@ jobs:
       - name: Verify diagnostic codes hash
         run: pnpm verify-codes-hash
 
-      - name: Test (vitest, all packages)
-        run: pnpm test
-
       - name: Validate diagnostic registry against schema (ajv)
         run: pnpm ajv-validate-registry
-
-      - name: Verify published-files snapshot
-        run: pnpm verify-pack
 
       - name: Vendor-neutrality (lockfile-level — claude/anthropic audit)
         run: pnpm audit-vendor-neutrality
 
       - name: Build (tsc + copy-schemas + gen-version)
         run: pnpm build
+
+      - name: Test (vitest, all packages)
+        run: pnpm test
+
+      - name: Verify published-files snapshot
+        run: pnpm verify-pack
 
       - name: Conformance suite (CLI dog-foods conformance/runner.mjs)
         run: pnpm conformance

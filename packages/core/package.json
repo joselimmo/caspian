@@ -1,6 +1,6 @@
 {
   "name": "@caspian-dev/core",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Vendor-neutral validator runtime for the Caspian Composable Agent Skill Protocol — pure validation logic, consumed by @caspian-dev/cli.",
   "license": "Apache-2.0",
   "author": "Cyril Houillon",

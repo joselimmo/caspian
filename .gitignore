@@ -12,3 +12,10 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# BMad workspace junctions (point at the joselimmo-marketplace-bmad sibling
+# checkout — single source of truth for BMad framework + outputs while the
+# code lives here). Local-only; never tracked or shipped.
+.claude/
+_bmad/
+_bmad-output/

@@ -2,4 +2,4 @@
 // Source of truth: packages/cli/package.json
 // Regenerate with: pnpm -F @caspian-dev/cli gen:version
 
-export const VERSION = "0.0.1";
+export const VERSION = "0.1.0";

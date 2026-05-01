@@ -20,8 +20,8 @@ tradition. BMad-Method, Agent OS, and Spec-kit all adopt the pattern with
 project-specific extensions for AI-assisted execution (linking dev-notes,
 test plans, and acceptance criteria). The reference workflow
 [`casper-core`](../../plugins/casper-core/) *(coming soon — Story 3.1)*
-produces `core:story` artifacts via its `/discover` command, paired with
-the parent `core:epic`. Authors who want a richer story shape — embedded
+produces `core:story` artifacts via its `/refine-story` command, which
+consumes the parent `core:epic` produced upstream by `/discover`. Authors who want a richer story shape — embedded
 test plans, BDD-formatted acceptance criteria, or links to design specs —
 typically extend through agentskills.io overlay fields rather than
 proposing a new `core:` variant. Vendor-specific shapes (for example,
@@ -59,9 +59,11 @@ under an epic for traceability).
 
 ## Composition
 
-`core:story` artifacts are typically *produced* by a `/discover` skill
-(the casper-core reference workflow's second command) and *consumed* by
-`/plan-story` (which declares `requires: [{type: core:story, count: 1}]`
+`core:story` artifacts are typically *produced* by a `/refine-story` skill
+(the casper-core reference workflow's third command, which declares
+`requires: [{type: core:epic, count: 1}]` and scopes the story under the
+active epic) and *consumed* by `/plan-story` (which declares
+`requires: [{type: core:story, count: 1}]`
 and emits a `core:plan`), by review skills, and by progress dashboards. A
 story belongs to one epic by convention; the parent-epic linkage is
 recorded in the story's prose or in an overlay field, not as a normative

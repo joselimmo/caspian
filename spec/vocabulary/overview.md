@@ -51,8 +51,11 @@ and the overview cites it.
 `core:overview` artifacts are typically *produced* by an `/init-project`
 skill (the casper-core reference workflow's first command) and *consumed*
 by every downstream skill that needs project context — `/discover`
-generating epics and stories, code-review skills checking alignment to
-project goals, agent skills loading the file as context. An active
+generating an epic for a new feature (declaring
+`requires: [{type: core:overview, count: 1}]`), `/refine-story` and
+`/plan-story` leaning on the overview for project framing, code-review
+skills checking alignment to project goals, agent skills loading the file
+as context. An active
 component that depends on project context declares
 `requires: [{type: core:overview, count: 1}]` and matches the single
 overview in the workspace.

@@ -4,7 +4,7 @@ type: casper:command
 produces:
   type: core:overview
 name: init-project
-description: Bootstrap a greenfield project by writing a typed `core:overview` artifact to the workspace as the first link in the casper-core chain. Operates with no preconditions; downstream `/discover` and `/plan-story` consume the resulting orientation document.
+description: Bootstrap a greenfield project by writing a typed `core:overview` artifact to the workspace as the first link in the casper-core chain. Operates with no preconditions; downstream `/discover`, `/refine-story`, and `/plan-story` consume the resulting orientation document.
 user-invocable: true
 ---
 
@@ -47,4 +47,4 @@ The produced `core:overview` is a document. Documents carry `type` only — no `
 
 ## Why this matters
 
-`/init-project` is the head of the casper-core chain. Every downstream skill that needs project context reads this artifact: `/discover` consumes it when articulating epics and stories, code-review skills check alignment to project goals, and other agents load it as orientation when they pick up the project mid-work. A clean, scannable `core:overview` is the foundation the rest of the chain rests on.
+`/init-project` is the head of the casper-core chain. Every downstream skill that needs project context reads this artifact. `/discover` consumes it when articulating an epic for a new feature; `/refine-story` and `/plan-story` lean on it for project framing; code-review skills check alignment to project goals; other agents load it as orientation when they pick up the project mid-work. A clean, scannable `core:overview` is the foundation the rest of the chain rests on.

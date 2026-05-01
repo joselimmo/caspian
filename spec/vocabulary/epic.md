@@ -19,7 +19,8 @@ The epic-as-feature-bundle pattern comes from agile delivery practice
 BMad-Method, Agent OS, and Spec-kit, each with minor variations in the
 expected fields. The reference workflow [`casper-core`](../../plugins/casper-core/)
 *(coming soon — Story 3.1)* produces `core:epic` artifacts via its
-`/discover` command, alongside the constituent `core:story` artifacts.
+`/discover` command; the constituent `core:story` artifacts are
+produced separately by `/refine-story`, the next link in the chain.
 Vendor-namespaced epic variants — for example `bmad:epic` — exist in the
 ecosystem and remain valid Caspian artifacts under the `<vendor>:<name>`
 convention. The RFC process in [`../CONTRIBUTING.md`](../CONTRIBUTING.md)
@@ -50,8 +51,10 @@ delivers. An overview cites epics; epics cite stories.
 ## Composition
 
 `core:epic` artifacts are typically *produced* by a `/discover` skill (the
-casper-core reference workflow's second command) — the same invocation
-that emits the constituent `core:story` artifacts. An epic is *consumed*
+casper-core reference workflow's second command). The constituent
+`core:story` artifacts are produced separately by `/refine-story`, which
+declares `requires: [{type: core:epic, count: 1}]` and consumes the
+active epic. An epic is *consumed*
 by sprint-planning skills, by progress-tracking dashboards, and by
 documentation-generation skills that flatten epics into release notes. A
 consumer that needs the full epic context declares

@@ -1,7 +1,7 @@
 {
   "name": "casper-core",
   "version": "0.1.0",
-  "description": "Reference workflow demonstrating the Caspian requires/produces contract end-to-end via three porcelain commands (init-project, discover, plan-story) producing typed core:overview, core:epic, core:story, and core:plan artifacts on disk.",
+  "description": "Reference workflow demonstrating the Caspian requires/produces contract end-to-end via four porcelain commands (init-project, discover, refine-story, plan-story) producing typed core:overview, core:epic, core:story, and core:plan artifacts on disk.",
   "license": "Apache-2.0",
   "author": {
     "name": "Cyril Houillon",

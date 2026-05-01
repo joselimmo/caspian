@@ -41,6 +41,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CASES_DIR = path.join(HERE, "cases");
 const TEMPLATE_PATH = path.join(HERE, "REPORT.template.md");
 const REPORT_PATH = path.join(HERE, "REPORT.md");
+const REGISTRY_PATH = path.join(HERE, "..", "diagnostics", "registry.json");
+const SNIPPET_MAX_LINES = 10;
 
 const EXIT_OK = 0;
 const EXIT_FAIL = 1;
@@ -226,6 +228,112 @@ function buildCasesTable(results) {
   return [header, ...rows].join("\n");
 }
 
+function loadRegistry() {
+  if (!existsSync(REGISTRY_PATH)) return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
+  } catch {
+    return [];
+  }
+  return Array.isArray(parsed?.diagnostics) ? parsed.diagnostics : [];
+}
+
+function buildCodeToCaseMap(caseDirs) {
+  const map = new Map();
+  for (const caseDir of caseDirs) {
+    const expectedPath = path.join(CASES_DIR, caseDir, "expected.json");
+    if (!existsSync(expectedPath)) continue;
+    let parsed;
+    try {
+      parsed = JSON.parse(readFileSync(expectedPath, "utf8"));
+    } catch {
+      continue;
+    }
+    const codes = Array.isArray(parsed?.diagnostics)
+      ? parsed.diagnostics.map((d) => d.code)
+      : [];
+    for (const code of codes) {
+      if (!map.has(code)) map.set(code, caseDir);
+    }
+  }
+  return map;
+}
+
+function readSnippet(caseDir) {
+  const inputPath = path.join(CASES_DIR, caseDir, "input.md");
+  if (!existsSync(inputPath)) return null;
+  const raw = readFileSync(inputPath, "utf8");
+  const lines = raw.split(/\r?\n/);
+  // strip a trailing empty line produced by a final newline
+  if (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
+  if (lines.length <= SNIPPET_MAX_LINES) return lines.join("\n");
+  const truncated = lines.slice(0, SNIPPET_MAX_LINES).join("\n");
+  return `${truncated}\n... (${lines.length - SNIPPET_MAX_LINES} more lines)`;
+}
+
+function readExpectedJson(caseDir) {
+  const expectedPath = path.join(CASES_DIR, caseDir, "expected.json");
+  if (!existsSync(expectedPath)) return null;
+  return readFileSync(expectedPath, "utf8").trimEnd();
+}
+
+function buildRulesCovered(registry, caseDirs) {
+  if (registry.length === 0) {
+    return "_(diagnostics/registry.json unavailable — rules section skipped)_";
+  }
+  const codeToCase = buildCodeToCaseMap(caseDirs);
+  const sections = registry.map((entry) => {
+    const code = entry.code ?? "(unknown)";
+    const severity = entry.severity ?? "(unknown)";
+    const rule = entry.rule ?? "(unknown)";
+    const message = entry.message ?? "(no message)";
+    const doc = entry.doc ?? "(no doc URL)";
+    const caseDir = codeToCase.get(code);
+    const caseRef = caseDir ? `\`${caseDir}\`` : "_(no conformance case)_";
+
+    const lines = [
+      `### ${code} — ${rule}`,
+      "",
+      "| Field | Value |",
+      "| --- | --- |",
+      `| Severity | ${severity} |`,
+      `| Rule | \`${rule}\` |`,
+      `| Message | ${message} |`,
+      `| Doc URL | ${doc} |`,
+      `| Conformance case | ${caseRef} |`,
+    ];
+
+    if (caseDir) {
+      const snippet = readSnippet(caseDir);
+      const expected = readExpectedJson(caseDir);
+      if (snippet !== null) {
+        lines.push("");
+        lines.push(
+          `**Input fixture** (\`conformance/cases/${caseDir}/input.md\`):`,
+        );
+        lines.push("");
+        lines.push("```markdown");
+        lines.push(snippet);
+        lines.push("```");
+      }
+      if (expected !== null) {
+        lines.push("");
+        lines.push(
+          `**Expected diagnostics** (\`conformance/cases/${caseDir}/expected.json\`):`,
+        );
+        lines.push("");
+        lines.push("```json");
+        lines.push(expected);
+        lines.push("```");
+      }
+    }
+
+    return lines.join("\n");
+  });
+  return sections.join("\n\n");
+}
+
 function renderReport(template, vars) {
   let out = template;
   for (const [key, value] of Object.entries(vars)) {
@@ -255,12 +363,14 @@ function main() {
     process.exit(EXIT_USAGE);
   }
   const template = readFileSync(TEMPLATE_PATH, "utf8");
+  const registry = loadRegistry();
   const report = renderReport(template, {
     generated_at: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
     validator_path: validatorPath,
     validator_version: validatorVersion,
     cases_table: buildCasesTable(results),
     summary,
+    rules_covered: buildRulesCovered(registry, caseDirs),
   });
   writeFileSync(REPORT_PATH, report, "utf8");
 

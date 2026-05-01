@@ -28,6 +28,12 @@ The `Result` cell is `✅ PASS` when the multiset matches exactly, or
 
 **{{summary}}**
 
+## Rules covered
+
+This section cross-references every diagnostic code in `diagnostics/registry.json` with the conformance case that exercises it. For each rule: severity, registry message, doc URL, the input fixture (truncated to 10 lines), and the expected diagnostics output verbatim.
+
+{{rules_covered}}
+
 ---
 
 This report is generated; do not edit. Re-run `pnpm conformance` to refresh.

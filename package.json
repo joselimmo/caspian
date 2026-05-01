@@ -23,6 +23,8 @@
     "audit-vendor-neutrality": "node scripts/audit-lockfile-vendor-neutrality.mjs",
     "vendor-neutrality:docker": "node scripts/vendor-neutrality-docker.mjs",
     "conformance": "node conformance/runner.mjs ./packages/cli/dist/cli.js",
+    "gen:test-catalog": "node scripts/gen-test-catalog.mjs",
+    "verify-test-catalog": "node scripts/gen-test-catalog.mjs --check",
     "prepare": "node scripts/install-pre-commit.mjs"
   },
   "devDependencies": {

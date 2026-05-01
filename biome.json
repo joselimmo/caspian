@@ -15,6 +15,7 @@
       "!fixtures/invalid",
       "!conformance/cases",
       "!conformance/REPORT.md",
+      "!**/.claude",
       "!node_modules"
     ]
   },

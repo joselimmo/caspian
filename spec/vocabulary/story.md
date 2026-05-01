@@ -92,5 +92,4 @@ type: core:story
 ```
 
 A canonical fixture lives at
-[`../../fixtures/valid/core-story/minimal.md`](../../fixtures/valid/core-story/minimal.md)
-*(coming soon — Story 1.6)*.
+[`../../fixtures/valid/core-story/minimal.md`](../../fixtures/valid/core-story/minimal.md).

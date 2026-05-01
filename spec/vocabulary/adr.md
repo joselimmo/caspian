@@ -101,7 +101,7 @@ type: core:adr
 
 A canonical fixture lives at
 [`../../fixtures/valid/core-adr/minimal.md`](../../fixtures/valid/core-adr/minimal.md)
-*(coming soon — Story 1.6)*. The fixture demonstrates the minimal valid
+*(out of scope v1.0 — fixture deferred)*. The fixture demonstrates the minimal valid
 envelope; the prose body of a real ADR follows the Nygard sections
 (Status / Context / Decision / Consequences) inside the markdown body
 below the frontmatter.

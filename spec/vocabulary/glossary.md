@@ -83,4 +83,4 @@ type: core:glossary
 
 A canonical fixture lives at
 [`../../fixtures/valid/core-glossary/minimal.md`](../../fixtures/valid/core-glossary/minimal.md)
-*(coming soon — Story 1.6)*.
+*(out of scope v1.0 — fixture deferred)*.

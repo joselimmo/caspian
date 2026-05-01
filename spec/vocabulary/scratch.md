@@ -85,4 +85,4 @@ type: core:scratch
 
 A canonical fixture lives at
 [`../../fixtures/valid/core-scratch/minimal.md`](../../fixtures/valid/core-scratch/minimal.md)
-*(coming soon — Story 1.6)*.
+*(out of scope v1.0 — fixture deferred)*.

@@ -81,5 +81,4 @@ type: core:overview
 ```
 
 A canonical fixture lives at
-[`../../fixtures/valid/core-overview/minimal.md`](../../fixtures/valid/core-overview/minimal.md)
-*(coming soon — Story 1.6)*.
+[`../../fixtures/valid/core-overview/minimal.md`](../../fixtures/valid/core-overview/minimal.md).

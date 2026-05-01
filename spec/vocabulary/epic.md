@@ -93,5 +93,4 @@ description: Plugin authors can read the spec, browse the vocabulary, and adopt 
 ```
 
 A canonical fixture lives at
-[`../../fixtures/valid/core-epic/minimal.md`](../../fixtures/valid/core-epic/minimal.md)
-*(coming soon — Story 1.6)*.
+[`../../fixtures/valid/core-epic/minimal.md`](../../fixtures/valid/core-epic/minimal.md).

@@ -86,4 +86,4 @@ type: core:review
 
 A canonical fixture lives at
 [`../../fixtures/valid/core-review/minimal.md`](../../fixtures/valid/core-review/minimal.md)
-*(coming soon — Story 1.6)*.
+*(out of scope v1.0 — fixture deferred)*.

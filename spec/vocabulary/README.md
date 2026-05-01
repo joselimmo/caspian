@@ -46,7 +46,7 @@ they are evaluating.
 4. **Use Boundaries** — What this type is *not*. Each per-type doc names the most-confusable adjacent canonical types and contrasts them in one sentence.
 5. **Composition** — How the type composes with other canonical types: which types typically *consume* it (declare it in their `requires`), which typically *produce* it (declare it in their `produces`), and which orchestration patterns instantiate it.
 6. **Anti-pattern** — The most-common authoring mistake for this type and its remedy. Framed as *"X is a code-smell — split / move / promote / delete it because Y."*
-7. **Examples** — At minimum: one fenced YAML frontmatter snippet showing the canonical envelope. May include a cross-reference to a fixture under [`../../fixtures/valid/`](../../fixtures/valid/) *(coming soon — Story 1.6)*.
+7. **Examples** — At minimum: one fenced YAML frontmatter snippet showing the canonical envelope. May include a cross-reference to a fixture under [`../../fixtures/valid/`](../../fixtures/valid/).
 
 The template's section count and order are fixed for v1.0. Adding or
 reordering sections is a spec-level change governed by the RFC process.
